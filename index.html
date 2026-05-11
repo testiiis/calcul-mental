@@ -49,6 +49,7 @@
     opacity: 0;
     pointer-events: none;
     transition: opacity 0.35s ease;
+    overflow: auto;
   }
   .screen.active {
     opacity: 1;
@@ -197,14 +198,8 @@
   }
   .home-footer .arrow { font-size: 18px; }
 
-  /* ---------- LEVEL SCREEN ---------- */
-  .level {
-    padding: clamp(24px, 4vw, 64px);
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-  }
-  .level-back {
+  /* ---------- BACK BUTTON (shared) ---------- */
+  .back-btn {
     position: absolute;
     top: clamp(24px, 4vw, 48px);
     left: clamp(24px, 4vw, 48px);
@@ -217,10 +212,19 @@
     border-radius: 50px;
     background: var(--paper);
     transition: transform 0.15s ease;
+    z-index: 5;
   }
-  .level-back:hover { transform: translateX(-3px); }
+  .back-btn:hover { transform: translateX(-3px); }
 
-  .level h2 {
+  /* ---------- LEVEL SCREEN ---------- */
+  .level, .duration {
+    padding: clamp(60px, 8vw, 100px) clamp(24px, 4vw, 64px);
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+  }
+
+  .level h2, .duration h2 {
     font-family: 'Fraunces', serif;
     font-weight: 900;
     font-size: clamp(36px, 5vw, 64px);
@@ -228,12 +232,12 @@
     letter-spacing: -0.02em;
     margin-bottom: 12px;
   }
-  .level h2 .op-symbol {
+  .level h2 .op-symbol, .duration h2 em {
     color: var(--accent-1);
     font-style: italic;
     font-weight: 400;
   }
-  .level p.subtitle {
+  .level p.subtitle, .duration p.subtitle {
     font-size: clamp(14px, 1.4vw, 18px);
     opacity: 0.7;
     margin-bottom: clamp(28px, 5vh, 56px);
@@ -292,6 +296,110 @@
     opacity: 0.7;
     line-height: 1.4;
   }
+
+  /* ---------- DURATION SCREEN ---------- */
+  .duration-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(110px, 140px));
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  @media (max-width: 800px) {
+    .duration-grid { grid-template-columns: repeat(3, minmax(100px, 130px)); }
+  }
+  @media (max-width: 500px) {
+    .duration-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .duration-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 18px;
+    padding: 24px 12px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+    text-align: center;
+  }
+  .duration-card:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .duration-card:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .duration-card .num {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(40px, 5vw, 56px);
+    line-height: 1;
+    color: var(--accent-4);
+  }
+  .duration-card .unit {
+    font-family: 'Space Mono', monospace;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-top: 6px;
+    opacity: 0.6;
+  }
+  .duration-card.recommended {
+    background: var(--accent-3);
+  }
+  .duration-card.recommended::after {
+    content: 'Recommandé';
+    position: absolute;
+    font-family: 'Space Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+  }
+
+  .duration-custom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 60px;
+    padding: 8px 8px 8px 22px;
+    box-shadow: 5px 5px 0 var(--ink);
+  }
+  .duration-custom label {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+  .duration-custom input {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: 28px;
+    width: 80px;
+    padding: 6px 10px;
+    border: 2px solid var(--ink);
+    border-radius: 12px;
+    text-align: center;
+    background: var(--bg);
+    color: var(--ink);
+    -moz-appearance: textfield;
+  }
+  .duration-custom input::-webkit-outer-spin-button,
+  .duration-custom input::-webkit-inner-spin-button {
+    -webkit-appearance: none; margin: 0;
+  }
+  .duration-custom button {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 28px;
+    background: var(--accent-2);
+    color: white;
+    border-radius: 50px;
+    transition: transform 0.15s ease;
+  }
+  .duration-custom button:hover { transform: translateY(-2px); }
 
   /* ---------- GAME SCREEN ---------- */
   .game {
@@ -404,83 +512,16 @@
     opacity: 0.3;
     margin: 0 0.25em;
   }
-  .calc .answer {
-    color: var(--accent-2);
-    display: inline-block;
-    animation: revealAnswer 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes revealAnswer {
-    0%   { opacity: 0; transform: translateY(30px) scale(0.7); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-
   .calc.fade { opacity: 0; transform: translateY(-20px); }
-
-  /* answer button */
-  .answer-btn {
-    font-family: 'Outfit', sans-serif;
-    font-weight: 800;
-    font-size: clamp(20px, 2vw, 26px);
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 18px 48px;
-    background: var(--accent-1);
-    color: white;
-    border: 3px solid var(--ink);
-    border-radius: 60px;
-    box-shadow: 6px 6px 0 var(--ink);
-    transition: all 0.15s ease;
-    opacity: 0;
-    pointer-events: none;
-    transform: translateY(20px);
-  }
-  .answer-btn.visible {
-    opacity: 1;
-    pointer-events: auto;
-    transform: translateY(0);
-    animation: bounceIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
-  }
-  @keyframes bounceIn {
-    0%   { opacity: 0; transform: translateY(40px) scale(0.8); }
-    100% { opacity: 1; transform: translateY(0) scale(1); }
-  }
-  .answer-btn:hover {
-    transform: translate(-3px, -3px);
-    box-shadow: 9px 9px 0 var(--ink);
-  }
-  .answer-btn:active {
-    transform: translate(2px, 2px);
-    box-shadow: 3px 3px 0 var(--ink);
-  }
-  .answer-btn.revealed {
-    background: var(--accent-2);
-    pointer-events: none;
-  }
 
   /* nav at bottom */
   .game-bottom {
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     align-items: center;
     margin-top: 20px;
     gap: 20px;
   }
-  .nav-btn {
-    font-family: 'Space Mono', monospace;
-    font-size: 13px;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    padding: 12px 22px;
-    border: 2px solid var(--ink);
-    border-radius: 50px;
-    background: var(--paper);
-    transition: transform 0.15s ease;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-  }
-  .nav-btn:hover:not(:disabled) { transform: translateY(-2px); }
-  .nav-btn:disabled { opacity: 0.3; cursor: not-allowed; }
 
   .progress-dots {
     display: flex;
@@ -525,76 +566,196 @@
     font-size: 14px;
     opacity: 0.6;
   }
-
-  /* end screen */
-  .end {
-    padding: clamp(24px, 4vw, 64px);
-    justify-content: center;
-    align-items: center;
-    text-align: center;
-    gap: 28px;
-  }
-  .end .stars {
-    font-size: clamp(60px, 8vw, 100px);
-    letter-spacing: 0.05em;
-  }
-  .end h2 {
-    font-family: 'Fraunces', serif;
-    font-weight: 900;
-    font-size: clamp(54px, 7vw, 100px);
-    line-height: 1;
-    letter-spacing: -0.03em;
-  }
-  .end h2 em {
-    font-style: italic;
-    color: var(--accent-1);
-    font-weight: 400;
-  }
-  .end .actions {
-    display: flex;
-    gap: 16px;
-    flex-wrap: wrap;
-    justify-content: center;
-    margin-top: 8px;
-  }
-  .end .btn-primary {
+  .resume-btn {
     font-family: 'Outfit', sans-serif;
     font-weight: 800;
-    font-size: 18px;
+    font-size: clamp(20px, 2vw, 26px);
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 16px 36px;
-    background: var(--accent-2);
+    padding: 18px 48px;
+    background: var(--accent-1);
     color: white;
     border: 3px solid var(--ink);
     border-radius: 60px;
     box-shadow: 6px 6px 0 var(--ink);
     transition: all 0.15s ease;
   }
-  .end .btn-primary:hover {
+  .resume-btn:hover {
     transform: translate(-3px, -3px);
     box-shadow: 9px 9px 0 var(--ink);
   }
-  .end .btn-secondary {
+  .resume-btn:active {
+    transform: translate(2px, 2px);
+    box-shadow: 3px 3px 0 var(--ink);
+  }
+
+  /* ---------- RESULTS SCREEN ---------- */
+  .results {
+    padding: clamp(20px, 3vw, 40px);
+  }
+  .results-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+    gap: 20px;
+    flex-wrap: wrap;
+  }
+  .results-title h2 {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1;
+    letter-spacing: -0.02em;
+  }
+  .results-title h2 em {
+    font-style: italic;
+    color: var(--accent-1);
+    font-weight: 400;
+  }
+  .results-title p {
+    font-family: 'Space Mono', monospace;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    opacity: 0.6;
+    margin-top: 8px;
+  }
+  .results-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
     font-family: 'Outfit', sans-serif;
-    font-weight: 600;
-    font-size: 18px;
+    font-weight: 800;
+    font-size: 16px;
     text-transform: uppercase;
     letter-spacing: 0.05em;
-    padding: 16px 36px;
+    padding: 14px 28px;
+    background: var(--accent-2);
+    color: white;
+    border: 3px solid var(--ink);
+    border-radius: 50px;
+    box-shadow: 5px 5px 0 var(--ink);
+    transition: all 0.15s ease;
+  }
+  .btn-primary:hover {
+    transform: translate(-3px, -3px);
+    box-shadow: 8px 8px 0 var(--ink);
+  }
+  .btn-primary:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--ink);
+  }
+  .btn-secondary {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-size: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    padding: 14px 28px;
     background: var(--paper);
     color: var(--ink);
     border: 3px solid var(--ink);
-    border-radius: 60px;
-    transition: all 0.15s ease;
+    border-radius: 50px;
+    transition: transform 0.15s ease;
   }
-  .end .btn-secondary:hover { transform: translateY(-3px); }
+  .btn-secondary:hover { transform: translateY(-3px); }
 
-  /* fullscreen icon */
+  .results-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 16px;
+  }
+  /* When exactly 10 items, prefer 5x2 or 2x5 layout depending on width */
+  @media (min-width: 1100px) {
+    .results-grid { grid-template-columns: repeat(5, 1fr); }
+  }
+  @media (max-width: 1099px) and (min-width: 700px) {
+    .results-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  .result-card {
+    background: var(--paper);
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    padding: 18px 16px;
+    box-shadow: 4px 4px 0 var(--ink);
+    position: relative;
+    text-align: center;
+    animation: cardIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  }
+  .result-card:nth-child(1)  { animation-delay: 0.00s; }
+  .result-card:nth-child(2)  { animation-delay: 0.05s; }
+  .result-card:nth-child(3)  { animation-delay: 0.10s; }
+  .result-card:nth-child(4)  { animation-delay: 0.15s; }
+  .result-card:nth-child(5)  { animation-delay: 0.20s; }
+  .result-card:nth-child(6)  { animation-delay: 0.25s; }
+  .result-card:nth-child(7)  { animation-delay: 0.30s; }
+  .result-card:nth-child(8)  { animation-delay: 0.35s; }
+  .result-card:nth-child(9)  { animation-delay: 0.40s; }
+  .result-card:nth-child(10) { animation-delay: 0.45s; }
+  @keyframes cardIn {
+    from { opacity: 0; transform: translateY(20px) scale(0.95); }
+    to   { opacity: 1; transform: translateY(0) scale(1); }
+  }
+
+  .result-num {
+    position: absolute;
+    top: 8px;
+    left: 12px;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    opacity: 0.4;
+  }
+  .result-calc {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(20px, 2vw, 28px);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin-top: 10px;
+    margin-bottom: 6px;
+  }
+  .result-calc .op {
+    color: var(--accent-1);
+    font-style: italic;
+    font-weight: 400;
+    margin: 0 0.15em;
+  }
+  .result-answer {
+    font-family: 'Fraunces', serif;
+    font-weight: 900;
+    font-size: clamp(36px, 4vw, 56px);
+    line-height: 1;
+    color: var(--accent-2);
+    letter-spacing: -0.03em;
+  }
+
+  /* icon button svg */
   .icon-btn svg { width: 18px; height: 18px; display: block; }
 
-  /* hide top elements when in fullscreen-feel mode for bigger calc */
-  body.zen .meta { opacity: 0.4; }
+  /* recommended pill on duration card */
+  .duration-card { position: relative; }
+  .duration-card .reco-tag {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-family: 'Space Mono', monospace;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    background: var(--accent-1);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 50px;
+    border: 2px solid var(--ink);
+    white-space: nowrap;
+  }
 </style>
 </head>
 <body>
@@ -606,13 +767,13 @@
       <div class="brand">Calcul<span class="dot">.</span>Mental</div>
       <div class="meta">
         <strong>CM1</strong>
-        Outil de classe · v1
+        Outil de classe · v2
       </div>
     </header>
 
     <div class="home-title">
       <h1>Choisis ton <em>opération</em>.</h1>
-      <p>Sélectionne une discipline pour démarrer une série de 10 calculs chronométrés à 30 secondes chacun.</p>
+      <p>Sélectionne une discipline pour démarrer une série de 10 calculs chronométrés. Tous les résultats s'affichent à la fin de la série.</p>
     </div>
 
     <div class="disciplines">
@@ -656,14 +817,14 @@
     </div>
 
     <footer class="home-footer">
-      <div>10 calculs · 30 secondes chacun · Réponse au signal</div>
-      <div><span class="arrow">↑</span> Touche · Espace = Pause / R = Réponse</div>
+      <div>10 calculs enchaînés · durée au choix · résultats en fin de série</div>
+      <div><span class="arrow">↑</span> Touche · Espace = Pause</div>
     </footer>
   </section>
 
   <!-- ============ LEVEL SCREEN ============ -->
   <section class="screen level" id="screen-level">
-    <button class="level-back" data-action="home">← Retour</button>
+    <button class="back-btn" data-action="home">← Retour</button>
     <h2>Niveau de <span class="op-symbol" id="level-op-name">l'opération</span></h2>
     <p class="subtitle">Choisis le niveau de difficulté adapté à ta classe aujourd'hui.</p>
     <div class="level-grid">
@@ -675,7 +836,7 @@
       <button class="level-card" data-level="medium">
         <span class="badge">Moyen</span>
         <h3>Standard CM1</h3>
-        <p id="level-desc-medium">Programme officiel : tables, nombres jusqu'à 1000.</p>
+        <p id="level-desc-medium">Programme officiel CM1.</p>
       </button>
       <button class="level-card" data-level="hard">
         <span class="badge">Difficile</span>
@@ -685,12 +846,49 @@
     </div>
   </section>
 
+  <!-- ============ DURATION SCREEN ============ -->
+  <section class="screen duration" id="screen-duration">
+    <button class="back-btn" data-action="back-to-level">← Retour</button>
+    <h2>Durée par <em>calcul</em></h2>
+    <p class="subtitle">Combien de secondes les élèves auront-ils pour chaque calcul ?</p>
+
+    <div class="duration-grid" id="duration-grid">
+      <button class="duration-card" data-duration="5">
+        <div class="num">5</div>
+        <div class="unit">secondes</div>
+      </button>
+      <button class="duration-card" data-duration="10">
+        <div class="num">10</div>
+        <div class="unit">secondes</div>
+      </button>
+      <button class="duration-card" data-duration="15">
+        <div class="num">15</div>
+        <div class="unit">secondes</div>
+      </button>
+      <button class="duration-card" data-duration="30">
+        <span class="reco-tag">Recommandé</span>
+        <div class="num">30</div>
+        <div class="unit">secondes</div>
+      </button>
+      <button class="duration-card" data-duration="60">
+        <div class="num">60</div>
+        <div class="unit">secondes</div>
+      </button>
+    </div>
+
+    <div class="duration-custom">
+      <label for="custom-duration">Personnalisé :</label>
+      <input type="number" id="custom-duration" min="3" max="300" step="1" value="20">
+      <button id="custom-go">Démarrer</button>
+    </div>
+  </section>
+
   <!-- ============ GAME SCREEN ============ -->
   <section class="screen game" id="screen-game">
     <div class="pause-overlay" id="pause-overlay">
       <h2>Pause</h2>
       <p>Cliquez sur reprendre pour continuer</p>
-      <button class="answer-btn visible" data-action="resume">▶ Reprendre</button>
+      <button class="resume-btn" data-action="resume">▶ Reprendre</button>
     </div>
 
     <div class="game-top">
@@ -705,7 +903,7 @@
           </button>
         </div>
         <div class="pill icon-btn">
-          <button data-action="fullscreen" title="Plein écran">
+          <button data-action="fullscreen" title="Plein écran (F)">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
               <path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>
             </svg>
@@ -725,26 +923,26 @@
       </div>
 
       <div class="calc" id="calc">— + — = ?</div>
-
-      <button class="answer-btn" id="answer-btn">Voir la réponse</button>
     </div>
 
     <div class="game-bottom">
-      <button class="nav-btn" data-action="prev" id="btn-prev">← Précédent</button>
       <div class="progress-dots" id="progress-dots"></div>
-      <button class="nav-btn" data-action="next" id="btn-next">Suivant →</button>
     </div>
   </section>
 
-  <!-- ============ END SCREEN ============ -->
-  <section class="screen end" id="screen-end">
-    <div class="stars">⭐ ⭐ ⭐</div>
-    <h2>Série <em>terminée</em> !</h2>
-    <p class="subtitle">Bravo à toute la classe. Prêts pour une nouvelle série ?</p>
-    <div class="actions">
-      <button class="btn-primary" data-action="replay">↻ Nouvelle série</button>
-      <button class="btn-secondary" data-action="home">Accueil</button>
+  <!-- ============ RESULTS SCREEN ============ -->
+  <section class="screen results" id="screen-results">
+    <div class="results-header">
+      <div class="results-title">
+        <h2>Tous les <em>résultats</em></h2>
+        <p id="results-summary">Série terminée · 10 calculs</p>
+      </div>
+      <div class="results-actions">
+        <button class="btn-primary" data-action="replay">↻ Nouvelle série</button>
+        <button class="btn-secondary" data-action="home">Accueil</button>
+      </div>
     </div>
+    <div class="results-grid" id="results-grid"></div>
   </section>
 
 </div>
@@ -752,7 +950,7 @@
 <script>
 /* =========================================================
    CALCUL MENTAL — CM1
-   Outil de classe pour calcul mental projeté
+   Outil de classe pour calcul mental projeté (v2)
    ========================================================= */
 
 (function() {
@@ -760,52 +958,78 @@
 
   // ---------- CONFIG ----------
   const QUESTIONS_PER_SESSION = 10;
-  const SECONDS_PER_QUESTION = 30;
-  const TIMER_CIRCUMFERENCE = 2 * Math.PI * 45; // = 282.74
+  const TIMER_CIRCUMFERENCE = 2 * Math.PI * 45;
 
   // ---------- STATE ----------
   const state = {
-    operation: null,    // 'add' | 'sub' | 'mul' | 'div' | 'mix'
-    level: null,        // 'easy' | 'medium' | 'hard'
-    questions: [],      // [{a, b, op, answer, display}, ...]
+    operation: null,
+    level: null,
+    duration: 30,
+    questions: [],
     currentIndex: 0,
-    timeLeft: SECONDS_PER_QUESTION,
+    timeLeft: 30,
     timerId: null,
     paused: false,
-    revealed: false,    // is answer currently shown
+    remainingMs: 0,
+    intervalStart: 0,
   };
 
   // ---------- ELEMENTS ----------
   const $ = (id) => document.getElementById(id);
   const screens = {
-    home:  $('screen-home'),
-    level: $('screen-level'),
-    game:  $('screen-game'),
-    end:   $('screen-end'),
+    home:     $('screen-home'),
+    level:    $('screen-level'),
+    duration: $('screen-duration'),
+    game:     $('screen-game'),
+    results:  $('screen-results'),
   };
 
-  // ---------- AUDIO (end-of-timer chime) ----------
+  // ---------- AUDIO ----------
   let audioCtx = null;
-  function playChime() {
+  function ensureAudio() {
+    if (!audioCtx) {
+      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
+      catch (e) {}
+    }
+  }
+  function playTransition() {
+    // soft "next-question" chime
     try {
-      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      ensureAudio();
+      if (!audioCtx) return;
       const now = audioCtx.currentTime;
-      // pleasant 2-note chime: E5 -> A5
-      [659.25, 880].forEach((freq, i) => {
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = 740;
+      gain.gain.setValueAtTime(0, now);
+      gain.gain.linearRampToValueAtTime(0.15, now + 0.02);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+      osc.connect(gain).connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.3);
+    } catch (e) {}
+  }
+  function playEndChime() {
+    // bigger 3-note chime for end of series
+    try {
+      ensureAudio();
+      if (!audioCtx) return;
+      const now = audioCtx.currentTime;
+      [523.25, 659.25, 880].forEach((freq, i) => {
         const osc = audioCtx.createOscillator();
         const gain = audioCtx.createGain();
         osc.type = 'sine';
         osc.frequency.value = freq;
-        gain.gain.setValueAtTime(0, now + i * 0.18);
-        gain.gain.linearRampToValueAtTime(0.25, now + i * 0.18 + 0.02);
-        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.18 + 0.5);
+        gain.gain.setValueAtTime(0, now + i * 0.15);
+        gain.gain.linearRampToValueAtTime(0.25, now + i * 0.15 + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.15 + 0.6);
         osc.connect(gain).connect(audioCtx.destination);
-        osc.start(now + i * 0.18);
-        osc.stop(now + i * 0.18 + 0.55);
+        osc.start(now + i * 0.15);
+        osc.stop(now + i * 0.15 + 0.65);
       });
-    } catch (e) { /* audio not available, silent fail */ }
+    } catch (e) {}
   }
-
   function playTick() {
     try {
       if (!audioCtx) return;
@@ -814,19 +1038,17 @@
       const gain = audioCtx.createGain();
       osc.type = 'square';
       osc.frequency.value = 880;
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.08);
+      gain.gain.setValueAtTime(0.06, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
       osc.connect(gain).connect(audioCtx.destination);
       osc.start(now);
-      osc.stop(now + 0.1);
+      osc.stop(now + 0.08);
     } catch (e) {}
   }
 
   // ---------- QUESTION GENERATION ----------
-  // Random helpers
   const rand = (min, max) => Math.floor(Math.random() * (max - min + 1)) + min;
 
-  // Returns a question object {a, b, op, answer, displayA, displayB, opChar}
   function generateQuestion(operation, level) {
     let op = operation;
     if (op === 'mix') {
@@ -843,17 +1065,18 @@
   function generateAddition(level) {
     let a, b;
     if (level === 'easy') {
-      // 2-digit + 2-digit, no carrying mostly
-      a = rand(10, 50);
-      b = rand(10, 50);
+      // very small additions
+      a = rand(5, 30);
+      b = rand(5, 30);
     } else if (level === 'medium') {
-      // CM1 standard: nombres jusqu'à 1000
-      a = rand(50, 500);
-      b = rand(50, 500);
+      // CM1 standard: ADDITIONS BELOW 100 (per teacher's request)
+      // ensures a + b < 100
+      a = rand(10, 80);
+      b = rand(5, 99 - a);
     } else {
-      // hard
-      a = rand(200, 9999);
-      b = rand(200, 9999);
+      // hard: bigger numbers
+      a = rand(100, 999);
+      b = rand(100, 999);
     }
     return { a, b, op: 'add', answer: a + b, opChar: '+' };
   }
@@ -861,14 +1084,16 @@
   function generateSubtraction(level) {
     let a, b;
     if (level === 'easy') {
-      a = rand(20, 100);
-      b = rand(5, a - 1);
+      a = rand(10, 30);
+      b = rand(2, a - 1);
     } else if (level === 'medium') {
-      a = rand(100, 1000);
-      b = rand(20, a - 10);
+      // CM1 standard: SUBTRACTIONS BELOW 100 (per teacher's request)
+      // a < 100, b < a (so a - b is a natural positive number)
+      a = rand(20, 99);
+      b = rand(2, a - 1);
     } else {
-      a = rand(500, 9999);
-      b = rand(50, a - 50);
+      a = rand(200, 999);
+      b = rand(50, a - 20);
     }
     return { a, b, op: 'sub', answer: a - b, opChar: '−' };
   }
@@ -876,15 +1101,13 @@
   function generateMultiplication(level) {
     let a, b;
     if (level === 'easy') {
-      // tables de 2 à 5
       a = rand(2, 5);
       b = rand(2, 10);
     } else if (level === 'medium') {
-      // tables jusqu'à 10 (programme CM1)
+      // toutes les tables jusqu'à 10
       a = rand(2, 10);
       b = rand(2, 10);
     } else {
-      // hard: nombre à 2 chiffres × nombre à 1 chiffre
       const styles = [
         () => ({ a: rand(11, 99), b: rand(2, 9) }),
         () => ({ a: rand(2, 9), b: rand(11, 99) }),
@@ -897,8 +1120,7 @@
   }
 
   function generateDivision(level) {
-    // Always generate exact divisions (no remainder) for clarity
-    let divisor, quotient, dividend;
+    let divisor, quotient;
     if (level === 'easy') {
       divisor = rand(2, 5);
       quotient = rand(2, 10);
@@ -909,16 +1131,15 @@
       divisor = rand(2, 9);
       quotient = rand(11, 50);
     }
-    dividend = divisor * quotient;
+    const dividend = divisor * quotient;
     return { a: dividend, b: divisor, op: 'div', answer: quotient, opChar: '÷' };
   }
 
-  // Generate a fresh series of unique questions
   function generateSeries(operation, level, count) {
     const questions = [];
     const seen = new Set();
     let attempts = 0;
-    while (questions.length < count && attempts < count * 20) {
+    while (questions.length < count && attempts < count * 25) {
       const q = generateQuestion(operation, level);
       const key = `${q.op}-${q.a}-${q.b}`;
       if (!seen.has(key)) {
@@ -927,7 +1148,6 @@
       }
       attempts++;
     }
-    // Pad if we couldn't get enough unique ones
     while (questions.length < count) {
       questions.push(generateQuestion(operation, level));
     }
@@ -961,14 +1181,14 @@
 
     const descriptions = {
       add: {
-        easy: 'Nombres entre 10 et 50.',
-        medium: 'Nombres jusqu\'à 1000 (programme CM1).',
-        hard: 'Grands nombres jusqu\'à 9999.'
+        easy: 'Petites additions jusqu\'à 60.',
+        medium: 'Additions en dessous de 100 (programme CM1).',
+        hard: 'Additions à 3 chiffres.'
       },
       sub: {
-        easy: 'Petits nombres jusqu\'à 100.',
-        medium: 'Soustractions jusqu\'à 1000.',
-        hard: 'Grandes soustractions jusqu\'à 9999.'
+        easy: 'Soustractions simples jusqu\'à 30.',
+        medium: 'Soustractions en dessous de 100 (programme CM1).',
+        hard: 'Soustractions à 3 chiffres.'
       },
       mul: {
         easy: 'Tables de 2 à 5.',
@@ -982,7 +1202,7 @@
       },
       mix: {
         easy: 'Toutes opérations, niveau facile.',
-        medium: 'Toutes opérations, niveau standard.',
+        medium: 'Toutes opérations, niveau standard CM1.',
         hard: 'Toutes opérations, niveau défi.'
       }
     };
@@ -992,27 +1212,47 @@
     $('level-desc-hard').textContent   = d.hard;
   }
 
-  // ---------- LEVEL -> GAME ----------
+  // ---------- LEVEL -> DURATION ----------
   document.querySelectorAll('.level-card').forEach(card => {
     card.addEventListener('click', () => {
       state.level = card.dataset.level;
-      startSession();
+      showScreen('duration');
     });
+  });
+
+  // ---------- DURATION -> GAME ----------
+  document.querySelectorAll('.duration-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const d = parseInt(card.dataset.duration, 10);
+      if (d > 0) {
+        state.duration = d;
+        startSession();
+      }
+    });
+  });
+
+  $('custom-go').addEventListener('click', () => {
+    const input = $('custom-duration');
+    let v = parseInt(input.value, 10);
+    if (isNaN(v) || v < 3) v = 3;
+    if (v > 300) v = 300;
+    input.value = v;
+    state.duration = v;
+    startSession();
+  });
+  $('custom-duration').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('custom-go').click(); }
   });
 
   function startSession() {
     state.questions = generateSeries(state.operation, state.level, QUESTIONS_PER_SESSION);
     state.currentIndex = 0;
     state.paused = false;
+    ensureAudio();
     $('counter-total').textContent = QUESTIONS_PER_SESSION;
     buildProgressDots();
     showScreen('game');
     showQuestion(0);
-    // Initialize audio context on user interaction
-    if (!audioCtx) {
-      try { audioCtx = new (window.AudioContext || window.webkitAudioContext)(); }
-      catch (e) {}
-    }
   }
 
   function buildProgressDots() {
@@ -1038,18 +1278,12 @@
   function showQuestion(idx) {
     stopTimer();
     state.currentIndex = idx;
-    state.revealed = false;
-    state.timeLeft = SECONDS_PER_QUESTION;
+    state.timeLeft = state.duration;
 
     const q = state.questions[idx];
     const calcEl = $('calc');
-    const answerBtn = $('answer-btn');
 
-    // Reset answer button
-    answerBtn.classList.remove('visible', 'revealed');
-    answerBtn.textContent = 'Voir la réponse';
-
-    // Reset timer ring
+    // Reset timer ring (no transition for instant reset)
     const fg = $('timer-fg');
     fg.style.transition = 'none';
     fg.setAttribute('stroke-dashoffset', '0');
@@ -1062,16 +1296,12 @@
       calcEl.classList.remove('fade');
     }, 200);
 
-    // Update counter and dots
+    // Counter and dots
     $('counter-current').textContent = idx + 1;
     updateProgressDots();
-    $('timer-text').textContent = SECONDS_PER_QUESTION;
+    $('timer-text').textContent = state.duration;
 
-    // Update nav buttons
-    $('btn-prev').disabled = idx === 0;
-    $('btn-next').textContent = (idx === QUESTIONS_PER_SESSION - 1) ? 'Terminer ✓' : 'Suivant →';
-
-    // Re-enable transition after a tick, then start timer
+    // Re-enable transition then start
     setTimeout(() => {
       fg.style.transition = 'stroke-dashoffset 1s linear, stroke 0.3s ease';
       if (!state.paused) startTimer();
@@ -1088,17 +1318,22 @@
 
   function tickTimer() {
     state.timeLeft--;
-    const elapsed = SECONDS_PER_QUESTION - state.timeLeft;
-    const offset = TIMER_CIRCUMFERENCE * (elapsed / SECONDS_PER_QUESTION);
+    const elapsed = state.duration - state.timeLeft;
+    const offset = TIMER_CIRCUMFERENCE * (elapsed / state.duration);
     $('timer-fg').setAttribute('stroke-dashoffset', offset);
     $('timer-text').textContent = Math.max(0, state.timeLeft);
 
     const wrap = $('timer-wrap');
     wrap.classList.remove('warning', 'danger');
-    if (state.timeLeft <= 5 && state.timeLeft > 0) {
+
+    // warning/danger thresholds scale with duration
+    const dangerThreshold  = Math.max(3, Math.floor(state.duration * 0.2));
+    const warningThreshold = Math.max(5, Math.floor(state.duration * 0.4));
+
+    if (state.timeLeft <= dangerThreshold && state.timeLeft > 0) {
       wrap.classList.add('danger');
       playTick();
-    } else if (state.timeLeft <= 10) {
+    } else if (state.timeLeft <= warningThreshold) {
       wrap.classList.add('warning');
     }
 
@@ -1116,51 +1351,65 @@
   }
 
   function onTimeUp() {
-    playChime();
-    const btn = $('answer-btn');
-    btn.classList.add('visible');
-  }
-
-  // ---------- REVEAL ANSWER ----------
-  $('answer-btn').addEventListener('click', revealAnswer);
-
-  function revealAnswer() {
-    if (state.revealed) return;
-    state.revealed = true;
-    const q = state.questions[state.currentIndex];
-    const calcEl = $('calc');
-    calcEl.innerHTML = `${q.a}<span class="op">${q.opChar}</span>${q.b}<span class="equals">=</span><span class="answer">${q.answer}</span>`;
-    const btn = $('answer-btn');
-    btn.classList.add('revealed');
-    btn.textContent = '✓ Réponse affichée';
-  }
-
-  // ---------- NAV BUTTONS ----------
-  $('btn-prev').addEventListener('click', () => {
-    if (state.currentIndex > 0) showQuestion(state.currentIndex - 1);
-  });
-  $('btn-next').addEventListener('click', () => {
+    // Auto-advance to next question, or show results if last
     if (state.currentIndex < QUESTIONS_PER_SESSION - 1) {
-      showQuestion(state.currentIndex + 1);
+      playTransition();
+      // small pause before next question for visual breathing room
+      setTimeout(() => {
+        showQuestion(state.currentIndex + 1);
+      }, 400);
     } else {
-      endSession();
+      // Last question complete
+      playEndChime();
+      // mark last dot as done
+      const dots = $('progress-dots').children;
+      if (dots[QUESTIONS_PER_SESSION - 1]) {
+        dots[QUESTIONS_PER_SESSION - 1].classList.remove('current');
+        dots[QUESTIONS_PER_SESSION - 1].classList.add('done');
+      }
+      setTimeout(() => {
+        showResults();
+      }, 600);
     }
-  });
+  }
 
-  function endSession() {
-    stopTimer();
-    showScreen('end');
+  // ---------- RESULTS SCREEN ----------
+  function showResults() {
+    const grid = $('results-grid');
+    grid.innerHTML = '';
+    state.questions.forEach((q, i) => {
+      const card = document.createElement('div');
+      card.className = 'result-card';
+      card.innerHTML = `
+        <div class="result-num">№ ${String(i + 1).padStart(2, '0')}</div>
+        <div class="result-calc">${q.a}<span class="op">${q.opChar}</span>${q.b}</div>
+        <div class="result-answer">${q.answer}</div>
+      `;
+      grid.appendChild(card);
+    });
+
+    // Update summary line
+    const opNames = {
+      add: 'additions', sub: 'soustractions', mul: 'multiplications',
+      div: 'divisions', mix: 'calculs mixtes'
+    };
+    const levelNames = { easy: 'Facile', medium: 'Standard CM1', hard: 'Défi' };
+    $('results-summary').textContent =
+      `${QUESTIONS_PER_SESSION} ${opNames[state.operation]} · ${levelNames[state.level]} · ${state.duration}s par calcul`;
+
+    showScreen('results');
   }
 
   // ---------- PAUSE / RESUME ----------
   function togglePause() {
+    if (!screens.game.classList.contains('active')) return;
     state.paused = !state.paused;
     if (state.paused) {
       stopTimer();
       $('pause-overlay').classList.add('active');
     } else {
       $('pause-overlay').classList.remove('active');
-      if (state.timeLeft > 0 && !state.revealed) startTimer();
+      if (state.timeLeft > 0) startTimer();
     }
   }
 
@@ -1174,9 +1423,9 @@
       state.paused = false;
       $('pause-overlay').classList.remove('active');
       showScreen('home');
-    } else if (action === 'pause') {
-      togglePause();
-    } else if (action === 'resume') {
+    } else if (action === 'back-to-level') {
+      showScreen('level');
+    } else if (action === 'pause' || action === 'resume') {
       togglePause();
     } else if (action === 'replay') {
       startSession();
@@ -1196,18 +1445,18 @@
 
   // ---------- KEYBOARD SHORTCUTS ----------
   document.addEventListener('keydown', (e) => {
-    if (!screens.game.classList.contains('active')) return;
-    if (e.code === 'Space') {
-      e.preventDefault();
-      togglePause();
-    } else if (e.key === 'r' || e.key === 'R') {
-      if (!state.revealed) revealAnswer();
-    } else if (e.key === 'ArrowRight') {
-      $('btn-next').click();
-    } else if (e.key === 'ArrowLeft') {
-      $('btn-prev').click();
-    } else if (e.key === 'f' || e.key === 'F') {
-      toggleFullscreen();
+    // Don't trigger when typing in custom duration input
+    if (e.target.tagName === 'INPUT') return;
+
+    if (screens.game.classList.contains('active')) {
+      if (e.code === 'Space') {
+        e.preventDefault();
+        togglePause();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      } else if (e.key === 'Escape') {
+        if (state.paused) togglePause();
+      }
     }
   });
 

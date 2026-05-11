@@ -6,20 +6,20 @@ Un outil clé en main pour faire du **calcul mental chronométré** en classe de
 
 - **5 disciplines** : Addition, Soustraction, Multiplication, Division, Mix
 - **3 niveaux de difficulté** par discipline : Facile, Standard CM1, Défi
-- **10 calculs** par série, **30 secondes** par calcul
+- **Durée personnalisable** par calcul : 5s, 10s, 15s, 30s, 60s ou valeur libre (3 à 300s)
+- **Enchaînement automatique** : les 10 calculs défilent sans interruption
+- **Page récapitulative** : tous les résultats affichés en fin de série
 - **Génération aléatoire** : chaque série est différente, utilisable toute l'année
 - **Minuteur visuel** circulaire avec couleurs progressives (vert → jaune → rouge)
-- **Signal sonore** à la fin du temps
-- **Bouton "Voir la réponse"** qui apparaît automatiquement après 30s
+- **Signal sonore** à la transition entre calculs et en fin de série
 - **Compteur** de progression (3/10) avec points visuels
 - **Pause / Reprise** de la série
-- **Navigation** : retour au calcul précédent, passer au suivant
 - **Mode plein écran** pour une projection optimale
-- **Raccourcis clavier** :
-  - `Espace` : Pause / Reprendre
-  - `R` : Voir la réponse
-  - `→` `←` : Calcul suivant / précédent
-  - `F` : Plein écran
+
+### Raccourcis clavier
+- `Espace` : Pause / Reprendre
+- `F` : Plein écran
+- `Échap` : Sortir de la pause
 
 ## 🚀 Utilisation
 
@@ -36,19 +36,25 @@ Aucune installation nécessaire !
 3. Sélectionnez la branche `main` comme source
 4. Votre outil sera disponible à l'adresse `https://votre-username.github.io/nom-du-repo/`
 
-### Option 3 — Test direct
-Ouvrez le fichier `index.html` dans n'importe quel navigateur moderne (Chrome, Firefox, Edge, Safari).
-
 ## 📚 Niveaux de difficulté
 
 | Opération       | Facile              | Standard CM1            | Défi                      |
 |-----------------|---------------------|-------------------------|---------------------------|
-| Addition        | 10 + 10 à 50 + 50   | jusqu'à 1000            | jusqu'à 9999              |
-| Soustraction    | jusqu'à 100         | jusqu'à 1000            | jusqu'à 9999              |
+| Addition        | jusqu'à 60          | **en dessous de 100**   | jusqu'à 999               |
+| Soustraction    | jusqu'à 30          | **en dessous de 100**   | jusqu'à 999               |
 | Multiplication  | tables de 2 à 5     | toutes tables jusqu'à 10| 2 chiffres × 1 chiffre    |
 | Division        | petites divisions   | tables jusqu'à 10       | quotients à 2 chiffres    |
 
 > 💡 Toutes les divisions sont **exactes** (sans reste) pour la clarté pédagogique.
+> 💡 Le niveau **Standard CM1** maintient les additions et soustractions sous 100, conformément au programme.
+
+## 🎯 Parcours d'utilisation
+
+1. **Accueil** → choix de l'opération
+2. **Niveau** → Facile / Standard CM1 / Défi
+3. **Durée** → 5s, 10s, 15s, 30s, 60s ou personnalisée
+4. **Série** → 10 calculs s'enchaînent automatiquement
+5. **Résultats** → tous les calculs et leurs réponses sur une seule page
 
 ## 🎨 Design
 
@@ -67,11 +73,10 @@ Interface conçue pour une **lecture à distance** :
 
 ## 📝 Personnalisation
 
-Pour modifier le nombre de calculs ou la durée par calcul, ouvrez `index.html` et modifiez les constantes en haut du script :
+Pour modifier le nombre de calculs par série, ouvrez `index.html` et modifiez la constante :
 
 ```javascript
 const QUESTIONS_PER_SESSION = 10;   // Nombre de calculs par série
-const SECONDS_PER_QUESTION = 30;    // Durée en secondes par calcul
 ```
 
 ## 📄 Licence
